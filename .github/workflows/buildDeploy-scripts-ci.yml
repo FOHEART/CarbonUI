@@ -27,6 +27,7 @@ concurrency:
 jobs:
   # ────────────────────────── Linux（POSIX sh 分支）──────────────────────────
   ubuntu-scripts:
+    timeout-minutes: 10
     # 固定 24.04（不用 ubuntu-latest）：runner 大版本会随镜像迁移而变，
     # Qt 5.14 只提供 GCC 64 位二进制包，系统库/编译器一旦跳到新版本就白红一轮
     runs-on: ubuntu-24.04
@@ -142,6 +143,7 @@ jobs:
 
   # ────────────────────────── Windows（cmd 分支 + Git Bash sh 分支）───────────
   windows-scripts:
+    timeout-minutes: 10
     runs-on: windows-latest
     steps:
       - name: 检出代码
