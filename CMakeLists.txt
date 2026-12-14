@@ -62,6 +62,7 @@ set(PROJECT_HEADERS
     include/CarbonUIAboutQtDialog.h
     include/CarbonUIDialog.h
     include/CarbonUIQPushButton.h
+    include/CarbonUITimeline.h
     include/CarbonUIQRadioButton.h
     include/CarbonUIQCheckBox.h
     include/CarbonUIQLineEdit.h
@@ -91,6 +92,7 @@ set(PROJECT_SOURCES
     src/core/CarbonUISystemInfo.cpp
     src/frame/CarbonUIWindowCorners.cpp
     src/buttons/CarbonUIQPushButton.cpp
+    src/inputs/CarbonUITimeline.cpp
     src/buttons/CarbonUIQRadioButton.cpp
     src/buttons/CarbonUIQCheckBox.cpp
     src/inputs/CarbonUIQLineEdit.cpp
