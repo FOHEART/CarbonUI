@@ -18,11 +18,12 @@
  *   recordingElapsedMs() / recordingFrames() 查询；
  * - 录制结束态：再次点击录制按钮进入，时长与帧数冻结在最后一帧；初始态也
  *   归入本态（帧数 0、时长 0），此时点击录制按钮开始一段新录制；
- * - 播放态：由 @ref loadPlayback() 导入外部文件的总帧数与帧率后进入，水平
- *   滚动条可拖动定位帧号，播放 / 暂停 / 重置 / 上一帧 / 下一帧按钮受控使能。
+ * - 播放态：由 @ref CarbonUITimeline::loadPlayback 导入外部文件的总帧数与帧率后进入，
+ *   水平滚动条可拖动定位帧号，播放 / 暂停 / 重置 / 上一帧 / 下一帧按钮受控使能。
  *
- * 三种状态互斥，任何切换都发出 @ref stateChanged()；帧号变化（拖动、逐帧、
- * 自动播放）统一发 @ref frameChanged()，宿主据此更新外部帧显示控件。
+ * 三种状态互斥，任何切换都发出 @ref CarbonUITimeline::stateChanged "stateChanged"；帧号变化
+ * （拖动、逐帧、自动播放）统一发 @ref CarbonUITimeline::frameChanged "frameChanged"，
+ * 宿主据此更新外部帧显示控件。
  *
  * 外观是固定 108px 高的两行传输条：上行为录制按钮 | 传输条（时间码框、当前帧/总帧数
  * 框、播放控制、循环、设置），下行为整宽的 MotionBuilder 风格帧刻度尺。刻度尺上部
@@ -334,7 +335,10 @@ class CARBONUI_DLL_API CarbonUITimeline : public QWidget {
 	/// @brief 按当前状态刷新传输条图标（播放/暂停、使能/禁用、循环开关）。
 	void updateTransportIcons();
 
-	/// @brief 返回刻度尺时间码换算使用的帧率（未载入文件时用默认帧率）。
+	/**
+	 * @brief 返回刻度尺时间码换算使用的帧率（未载入文件时用默认帧率）。
+	 * @return 当前刻度尺换算使用的帧率（fps）。
+	 */
 	int rulerFps() const;
 
 	/// @brief 刷新设置菜单中各分组的标题与选项文字（文案变化时调用）。
